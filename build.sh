@@ -7,11 +7,13 @@ sdk="$(cat "$connectiq/current-sdk.cfg")"
 export JAVA_HOME="${JAVA_HOME:-$(mise where java@temurin-17)}"
 export PATH="$JAVA_HOME/bin:$PATH"
 device=epix2pro47mm
-key=developer_key.der
+key="$HOME/.connectiq/developer_key.der"
 
 if [ ! -f "$key" ]; then
-    openssl genrsa 4096 2>/dev/null | openssl pkcs8 -topk8 -inform PEM -outform DER -nocrypt -out "$key"
-    chmod 600 "$key"
+    mkdir -p -m 700 "$(dirname "$key")"
+    openssl genrsa 4096 2>/dev/null | openssl pkcs8 -topk8 -inform PEM -outform DER -nocrypt -out "$key.new"
+    chmod 600 "$key.new"
+    mv -n "$key.new" "$key"
 fi
 
 mkdir -p bin

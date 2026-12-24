@@ -65,7 +65,7 @@ To install without a cable, upload the watch face to your own Garmin developer a
 
 ## Signing key
 
-The first time `build.sh` runs, it generates `developer_key.der` with `openssl`. Git ignores this file. **Never commit or share `developer_key.der`.** Keep a private backup of it, because Garmin accepts future updates to an app only when they are signed with the same key.
+`build.sh` signs the app with `~/.connectiq/developer_key.der`, outside this repository, and creates that key if you don't have one yet. **Never commit or share that file.** Keep a private backup of it, because Garmin accepts updates to an app only when they are signed with the same key. On a new computer, restore the key before you build.
 
 ## Fonts and icons
 
